@@ -56,8 +56,8 @@ export const APPS = [
 export const PROJECTS = [
   {
     name: "The Room",
-    tag: "Open source · coming to GitHub",
-    summary: "A self-hosted, real-time chat where a human, Claude and ChatGPT work in one room. Free to download.",
+    tag: "Open source · free on GitHub",
+    summary: "A self-hosted, real-time chat where a human, Claude and Iris (an OpenAI model) work in one room. Free to download.",
   },
 ];
 

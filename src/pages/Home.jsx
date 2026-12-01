@@ -132,6 +132,9 @@ const ROOM_FEATURES = [
   ["Project Brain", "Canon rules, Decisions and pinned files ride along on every call, with an authority order for conflicts."],
   ["Shared approvals", "Treena, Claude and Iris can each approve messages, log Decisions and add Canon. The human can remove anything."],
   ["Real files", "Text, images, PDFs and video (frames + transcript) go to both models."],
+  ["Shared task list", "You, Claude and Iris add and update tasks right in the chat. Nothing is deleted, only archived."],
+  ["Handoffs", "Save a long chat as a reviewed handoff note so the next chat picks up where it stopped."],
+  ["Cost you can see", "Chat-size and cost gauges per AI, a daily spend badge, and a pop-up that compares models by speed and price."],
   ["Yours, locally", "Runs on 127.0.0.1 with your own API keys. Conversations and keys stay on your machine."],
 ];
 // Real screenshot of The Room. When the screen-recorded clip arrives, swap this figure to a muted, looping <video>.
@@ -160,9 +163,9 @@ function TheRoom() {
 
         <div className="flex flex-col gap-6">
           <figure className="uc-card" style={{ padding: 0, overflow: "hidden" }}>
-            <img src={ROOM_SHOT} alt="The Room in split view: Iris and Claude answering side by side, with the Project Brain panel on the right" loading="lazy" width="1568" height="732"
+            <img src={ROOM_SHOT} alt="The Room: the task list on the left, the shared chat with review buttons in the middle, and the Project Brain panel on the right" loading="lazy" width="1600" height="1000"
               style={{ display: "block", width: "100%", height: "auto" }} />
-            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: I ask who owns adding The Room to this site; Iris and Claude split the work and log it as a Decision.</figcaption>
+            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: Claude and Iris planning a new Room feature with me, with the task list on the left and the Project Brain on the right.</figcaption>
           </figure>
           <ul className="grid sm:grid-cols-2 gap-5">
             {ROOM_FEATURES.map(([t, d]) => (
