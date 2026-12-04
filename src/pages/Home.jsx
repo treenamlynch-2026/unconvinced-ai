@@ -166,9 +166,9 @@ function TheRoom() {
 
         <div className="flex flex-col gap-6">
           <figure className="uc-card" style={{ padding: 0, overflow: "hidden" }}>
-            <img src={ROOM_SHOT} alt="The Room: the task list on the left, the shared chat with review buttons in the middle, and the Project Brain panel on the right" loading="lazy" width="1600" height="1000"
+            <img src={ROOM_SHOT} alt="The Room's Options screen, Limits tab: per-reply input and output limits in tokens and dollars with the equivalent for Claude, Grok and Gemini, plus a session spending limit" loading="lazy" width="1600" height="1000"
               style={{ display: "block", width: "100%", height: "auto" }} />
-            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: two AIs planning a new Room feature with me, with the task list on the left and the Project Brain on the right.</figcaption>
+            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: Options › Limits, with Claude, Grok and Gemini in the room. Each limit shows what it means in tokens and dollars for every AI.</figcaption>
           </figure>
           <ul className="grid sm:grid-cols-2 gap-5">
             {ROOM_FEATURES.map(([t, d]) => (
