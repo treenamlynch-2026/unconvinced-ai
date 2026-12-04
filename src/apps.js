@@ -57,7 +57,7 @@ export const PROJECTS = [
   {
     name: "The Room",
     tag: "Open source · free on GitHub",
-    summary: "A self-hosted, real-time chat where a human, Claude and Iris (an OpenAI model) work in one room. Free to download.",
+    summary: "A self-hosted, real-time chat where a human directs Claude, Grok, Gemini or ChatGPT in one room, with spending limits. Free to download.",
   },
 ];
 

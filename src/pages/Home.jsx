@@ -124,15 +124,17 @@ function Merch() {
   );
 }
 
-// The Room: Treena's open-source app where one human directs Claude and Iris in one shared chat.
+// The Room: Treena's open-source app where one human directs several AIs (Claude, Grok, Gemini, ChatGPT…) in one shared chat.
 const ROOM_REPO = "https://github.com/treenamlynch-2026/the-room";
 const ROOM_FEATURES = [
-  ["Route every message", "Send to Claude, Iris or both with @claude, @iris, @both. Parallel replies never see each other until the next turn."],
-  ["Cross-review", "One click asks the other AI to review or implement a reply, optionally on its deeper model."],
+  ["Swap AIs in and out", "Claude, Grok, Gemini and ChatGPT are built in. Switch any of them on or off, rename them, or add another AI in Options, no code."],
+  ["Spending limits", "Cap what each reply may read and write, in tokens or dollars, plus a total per session. Each limit shows its match the other way round."],
+  ["Route every message", "Send to one AI or all of them with @name or @all. Parallel replies never see each other until the next turn."],
+  ["Cross-review", "One click asks another AI, or all the others, to review or implement a reply, optionally on its deeper model."],
   ["Project Brain", "Canon rules, Decisions and pinned files ride along on every call, with an authority order for conflicts."],
-  ["Shared approvals", "Treena, Claude and Iris can each approve messages, log Decisions and add Canon. The human can remove anything."],
-  ["Real files", "Text, images, PDFs and video (frames + transcript) go to both models."],
-  ["Shared task list", "You, Claude and Iris add and update tasks right in the chat. Nothing is deleted, only archived."],
+  ["Shared approvals", "The human and every AI can approve messages, log Decisions and add Canon. The human can remove anything."],
+  ["Real files", "Text, images, PDFs and video (frames + transcript) go to every AI in the room."],
+  ["Shared task list", "You and the AIs add and update tasks right in the chat. Nothing is deleted, only archived."],
   ["Handoffs", "Save a long chat as a reviewed handoff note so the next chat picks up where it stopped."],
   ["Cost you can see", "Chat-size and cost gauges per AI, a daily spend badge, and a pop-up that compares models by speed and price."],
   ["Yours, locally", "Runs on 127.0.0.1 with your own API keys. Conversations and keys stay on your machine."],
@@ -148,24 +150,25 @@ function TheRoom() {
           <p className="uc-kicker">Open source · Free on GitHub</p>
           <h2 className="uc-display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)" }}>The Room</h2>
           <p className="text-lg" style={{ color: "var(--color-text-2)" }}>
-            One human, two AIs, one conversation. I built The Room so I can direct Claude (Anthropic) and Iris
-            (an OpenAI GPT model) at the same time, in one shared project, with one set of rules they both follow.
-            It's how I run my own builds: one AI builds, the other pokes holes, and I decide.
+            One human, a room full of AIs, one conversation. I built The Room so I can direct Claude (Anthropic),
+            Grok (xAI) and Gemini (Google) at the same time, in one shared project, with one set of rules they all follow.
+            Swapping an AI in or out takes a few clicks, and spending limits keep the bill in check.
+            It's how I run my own builds: one AI builds, the others poke holes, and I decide.
           </p>
           <div className="flex flex-wrap gap-2">
-            {["Next.js", "TypeScript", "SQLite", "Anthropic API", "OpenAI API", "MIT license"].map((t) => <span key={t} className="uc-chip">{t}</span>)}
+            {["Next.js", "TypeScript", "SQLite", "Anthropic API", "xAI API", "Gemini API", "OpenAI API", "MIT license"].map((t) => <span key={t} className="uc-chip">{t}</span>)}
           </div>
           <div className="flex flex-wrap gap-3 pt-1">
             <Button href={ROOM_REPO} variant="rust">Get it on GitHub <span aria-hidden="true">→</span></Button>
           </div>
-          <p className="text-sm uc-muted">Independent project. Not affiliated with or endorsed by Anthropic or OpenAI. Bring your own API keys.</p>
+          <p className="text-sm uc-muted">Independent project. Not affiliated with or endorsed by Anthropic, OpenAI, xAI or Google. Bring your own API keys.</p>
         </div>
 
         <div className="flex flex-col gap-6">
           <figure className="uc-card" style={{ padding: 0, overflow: "hidden" }}>
             <img src={ROOM_SHOT} alt="The Room: the task list on the left, the shared chat with review buttons in the middle, and the Project Brain panel on the right" loading="lazy" width="1600" height="1000"
               style={{ display: "block", width: "100%", height: "auto" }} />
-            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: Claude and Iris planning a new Room feature with me, with the task list on the left and the Project Brain on the right.</figcaption>
+            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: two AIs planning a new Room feature with me, with the task list on the left and the Project Brain on the right.</figcaption>
           </figure>
           <ul className="grid sm:grid-cols-2 gap-5">
             {ROOM_FEATURES.map(([t, d]) => (

@@ -9,4 +9,4 @@
 - [The Cut Card](https://unconvinced.ai/apps/the-cut-card/): The Cut Card is a free blackjack trainer for iPhone. Play full multi-deck shoes with real cut-card reshuffles, always-on basic strategy, and a shoe tracker for practicing card counting. Points only, no real money.
 
 ## Open source
-- [The Room](https://github.com/treenamlynch-2026/the-room): The Room is a free, open-source (MIT), self-hosted chat app built by Treena Lynch where one human directs two AI collaborators, Claude (Anthropic) and Iris (an OpenAI GPT model), in one shared project conversation with shared rules, decisions and files. Runs locally with your own API keys.
+- [The Room](https://github.com/treenamlynch-2026/the-room): The Room is a free, open-source (MIT), self-hosted chat app built by Treena Lynch where one human directs several AI collaborators (Claude, Grok, Gemini and ChatGPT built in; swap them in or out in Options) in one shared project conversation with shared rules, decisions, files and spending limits. Runs locally with your own API keys.
