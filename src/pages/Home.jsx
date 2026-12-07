@@ -128,7 +128,7 @@ function Merch() {
 const ROOM_REPO = "https://github.com/treenamlynch-2026/the-room";
 const ROOM_FEATURES = [
   ["Swap AIs in and out", "Claude, Grok, Gemini and ChatGPT are built in. Switch any of them on or off, rename them, or add another AI in Options, no code."],
-  ["Spending limits", "Cap what each reply may read and write, in tokens or dollars, plus a total per session. Each limit shows its match the other way round."],
+  ["Spending limits", "Set a max reply length and a session budget for each AI, plus a total for the whole room. When an AI hits its limit, it stops and tells you why; the others keep working."],
   ["Route every message", "Send to one AI or all of them with @name or @all. Parallel replies never see each other until the next turn."],
   ["Cross-review", "One click asks another AI, or all the others, to review or implement a reply, optionally on its deeper model."],
   ["Project Brain", "Canon rules, Decisions and pinned files ride along on every call, with an authority order for conflicts."],
@@ -140,7 +140,11 @@ const ROOM_FEATURES = [
   ["Yours, locally", "Runs on 127.0.0.1 with your own API keys. Conversations and keys stay on your machine."],
 ];
 // Real screenshot of The Room. When the screen-recorded clip arrives, swap this figure to a muted, looping <video>.
-const ROOM_SHOT = "/media/the-room-screenshot.webp";
+const ROOM_SHOT_MAIN = "/media/the-room-main.webp";
+const ROOM_SHOTS_OPTIONS = [
+  ["/media/the-room-options-ais.webp", 816, 877, "The Room's Options screen, AIs in the room tab: Claude, Grok, Gemini and Iris, each with a name, company, everyday model, deep model and colour", "Options → AIs in the room"],
+  ["/media/the-room-options-limits.webp", 826, 922, "The Room's Options screen, Limits tab: max reply length and session spending limit for each AI, plus a whole-room session limit", "Options → Limits"],
+];
 
 function TheRoom() {
   return (
@@ -151,7 +155,7 @@ function TheRoom() {
           <h2 className="uc-display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)" }}>The Room</h2>
           <p className="text-lg" style={{ color: "var(--color-text-2)" }}>
             One human, a room full of AIs, one conversation. I built The Room so I can direct Claude (Anthropic),
-            Grok (xAI) and Gemini (Google) at the same time, in one shared project, with one set of rules they all follow.
+            Grok (xAI), Gemini (Google) and Iris (ChatGPT, OpenAI) at the same time, in one shared project, with one set of rules they all follow.
             Swapping an AI in or out takes a few clicks, and spending limits keep the bill in check.
             It's how I run my own builds: one AI builds, the others poke holes, and I decide.
           </p>
@@ -166,10 +170,18 @@ function TheRoom() {
 
         <div className="flex flex-col gap-6">
           <figure className="uc-card" style={{ padding: 0, overflow: "hidden" }}>
-            <img src={ROOM_SHOT} alt="The Room's Options screen, Limits tab: per-reply input and output limits in tokens and dollars with the equivalent for Claude, Grok and Gemini, plus a session spending limit" loading="lazy" width="1600" height="1000"
+            <img src={ROOM_SHOT_MAIN} alt="The Room in split view: Claude, Grok, Gemini and Iris side by side, Gemini showing a clear API error, Project Brain canon on the right" loading="lazy" width="1720" height="1079"
               style={{ display: "block", width: "100%", height: "auto" }} />
-            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: Options › Limits, with Claude, Grok and Gemini in the room. Each limit shows what it means in tokens and dollars for every AI.</figcaption>
+            <figcaption className="text-xs uc-muted px-4 py-2">The real thing: four AIs in one room, split view. When an API call fails (here, Gemini), the room shows the provider's exact error instead of failing quietly.</figcaption>
           </figure>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {ROOM_SHOTS_OPTIONS.map(([src, w, h, alt, cap]) => (
+              <figure key={src} className="uc-card" style={{ padding: 0, overflow: "hidden" }}>
+                <img src={src} alt={alt} loading="lazy" width={w} height={h} style={{ display: "block", width: "100%", height: "auto" }} />
+                <figcaption className="text-xs uc-muted px-4 py-2">{cap}</figcaption>
+              </figure>
+            ))}
+          </div>
           <ul className="grid sm:grid-cols-2 gap-5">
             {ROOM_FEATURES.map(([t, d]) => (
               <li key={t} className="flex flex-col gap-1">
