@@ -10,3 +10,7 @@
 
 ## Open source
 - [The Room](https://github.com/treenamlynch-2026/the-room): The Room is a free, open-source (MIT), self-hosted chat app built by Treena Lynch where one human directs several AI collaborators (Claude, Grok, Gemini and ChatGPT built in; swap them in or out in Options) in one shared project conversation with shared rules, decisions, files and spending limits. Runs locally with your own API keys.
+
+
+## Games
+- [The Blackjack Butterfly Effect](https://unconvinced.ai/games/blackjack-butterfly-effect/): The Blackjack Butterfly Effect is a free browser blackjack game. The deck is shuffled and cut once, and you, a No Bust bot and a By the Book bot each play your own copy of the same deck, side by side, hand for hand, under real casino rules. Just a game: no real money, no prizes.

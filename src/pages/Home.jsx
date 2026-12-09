@@ -196,6 +196,48 @@ function TheRoom() {
   );
 }
 
+// The Blackjack Butterfly Effect: free browser game, a self-contained page in public/games.
+const BBE_URL = "/games/blackjack-butterfly-effect/";
+const BBE_FEATURES = [
+  ["One deck, three players", "The deck is shuffled and cut once. You, a No Bust bot and a By the Book bot each get your own copy, in the same order."],
+  ["Watch them drift", "Side-by-side tables keep pace with you hand for hand. One different choice and every card after it lands somewhere else."],
+  ["Real casino rules", "3:2 vs 6:5, dealer soft 17, double after split, surrender, resplit aces, insurance. Four tables, or design your own."],
+  ["Explained like you're 12", "A ? button on every rule, setting and score."],
+];
+
+function BlackjackButterfly() {
+  return (
+    <section id="blackjack-butterfly-effect" className="uc-iron-2 scroll-mt-20" style={{ borderTop: "1px solid var(--color-line)" }}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-10 items-center">
+        <div className="flex flex-col gap-4">
+          <p className="uc-kicker">Free browser game · Play now</p>
+          <h2 className="uc-display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)" }}>The Blackjack Butterfly Effect</h2>
+          <p className="text-lg" style={{ color: "var(--color-text-2)" }}>
+            Play a shoe of blackjack by gut while two robots play the exact same deck beside you.
+            Who reaches the cut card ahead? Does By the Book hold up? Hal shows up after every hand to let you know how it went.
+          </p>
+          <ul className="grid sm:grid-cols-2 gap-5">
+            {BBE_FEATURES.map(([t, d]) => (
+              <li key={t} className="flex flex-col gap-1">
+                <strong className="uc-ui">{t}</strong>
+                <span className="text-[15px] uc-muted">{d}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Button href={BBE_URL} variant="rust">Play it free <span aria-hidden="true">→</span></Button>
+          </div>
+          <p className="text-sm uc-muted">Just a game. No real money. No prizes.</p>
+        </div>
+        <a href={BBE_URL} className="uc-card block" style={{ padding: 0, overflow: "hidden" }} aria-label="Play The Blackjack Butterfly Effect">
+          <img src="/media/blackjack-butterfly-effect.webp" alt="The Blackjack Butterfly Effect: your table shows a win with butterfly Hal waving, and the two robot tables below show their own bankrolls and hands from the same deck" loading="lazy" width="1360" height="1222"
+            style={{ display: "block", width: "100%", height: "auto" }} />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 const METHOD = [
   ["Understand", "Start with the people, the workflow, and the problem worth solving."],
   ["Challenge", "Ask the awkward questions. Try the inputs nobody planned for."],
@@ -238,6 +280,9 @@ export default function Home() {
 
       {/* 3b. The Room */}
       <TheRoom />
+
+      {/* 3c. The Blackjack Butterfly Effect */}
+      <BlackjackButterfly />
 
       {/* 4. Method */}
       <section id="method" className="uc-iron-2 scroll-mt-20">
