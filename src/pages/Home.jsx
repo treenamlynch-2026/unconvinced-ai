@@ -197,42 +197,92 @@ function TheRoom() {
 }
 
 // The Blackjack Butterfly Effect: free browser game, a self-contained page in public/games.
+// Showcase: screenshots, each captioned with the skill it shows.
 const BBE_URL = "/games/blackjack-butterfly-effect/";
-const BBE_FEATURES = [
-  ["One deck, three players", "The deck is shuffled and cut once. You, a No Bust bot and a By the Book bot each get your own copy, in the same order."],
-  ["Watch them drift", "Side-by-side tables keep pace with you hand for hand. One different choice and every card after it lands somewhere else."],
-  ["Real casino rules", "3:2 vs 6:5, dealer soft 17, double after split, surrender, resplit aces, insurance. Four tables, or design your own."],
-  ["Explained like you're 12", "A ? button on every rule, setting and score."],
+const BBE_SHOTS = [
+  {
+    src: "/media/bbe-side-by-side.webp", w: 1200, h: 1078, wide: true,
+    alt: "Your table shows a win with butterfly Hal waving; below it the No Bust and By the Book tables show their own bankrolls, hands and how many cards ahead of you they are in the deck",
+    skill: "State & sync",
+    text: "Three game engines run side by side from the same deck. The robots keep pace with the player hand for hand, never reveal a card early, and track exactly how far each table has drifted in the deck.",
+  },
+  {
+    src: "/media/bbe-results.webp", w: 1200, h: 926, wide: true,
+    alt: "Showdown results: three scorecards with final bankroll, wins, losses and naturals, and a bankroll race chart for all three players",
+    skill: "Money math & data visualization",
+    text: "Every hand reconciles to the cent: insurance, surrender, splits, doubles, 3:2 vs 6:5 payouts. A bankroll race chart and a hand-by-hand comparison show where the three players split apart.",
+  },
+  {
+    src: "/media/bbe-lobby.webp", w: 1200, h: 794,
+    alt: "The lobby: four casino tables with their house rules and house edge, plus a build-your-own table quiz",
+    skill: "Domain rules engine",
+    text: "Four real casino rule sets plus a build-your-own table. House-edge labels and the By the Book strategy were checked against published blackjack math.",
+  },
+  {
+    src: "/media/bbe-cut.webp", w: 1200, h: 794,
+    alt: "Inserting the plastic cut card: a slider over the shoe and two cut styles",
+    skill: "Fair, repeatable randomness",
+    text: "A cryptographically secure shuffle (crypto.getRandomValues with rejection sampling, no modulo bias). One locked deck order is copied to every player, and Re-Cut replays the exact same shoe.",
+  },
+  {
+    src: "/media/bbe-help.webp", w: 1200, h: 794,
+    alt: "A help pop-up explaining the flat bet in plain words",
+    skill: "UX for first-timers",
+    text: "34 plain-language help topics, one ? button on every rule, setting and score, so a new player never has to guess.",
+  },
+  {
+    src: "/media/bbe-phone.webp", w: 780, h: 1688, tall: true,
+    alt: "The game on a phone: dealer and player cards with Hal celebrating a win",
+    skill: "Responsive UI",
+    text: "The same game on a phone: tables stack, Hal resizes, nothing scrolls sideways.",
+  },
 ];
+const BBE_SKILLS = ["JavaScript", "Game rules engine", "Secure randomness", "Test automation (Node)", "Regression testing", "Data visualization", "Responsive UI", "UX writing", "Multi-AI development"];
 
 function BlackjackButterfly() {
   return (
     <section id="blackjack-butterfly-effect" className="uc-iron-2 scroll-mt-20" style={{ borderTop: "1px solid var(--color-line)" }}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-10 items-center">
-        <div className="flex flex-col gap-4">
-          <p className="uc-kicker">Free browser game · Play now</p>
-          <h2 className="uc-display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)" }}>The Blackjack Butterfly Effect</h2>
-          <p className="text-lg" style={{ color: "var(--color-text-2)" }}>
-            Play a shoe of blackjack by gut while two robots play the exact same deck beside you.
-            Who reaches the cut card ahead? Does By the Book hold up? Hal shows up after every hand to let you know how it went.
-          </p>
-          <ul className="grid sm:grid-cols-2 gap-5">
-            {BBE_FEATURES.map(([t, d]) => (
-              <li key={t} className="flex flex-col gap-1">
-                <strong className="uc-ui">{t}</strong>
-                <span className="text-[15px] uc-muted">{d}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Button href={BBE_URL} variant="rust">Play it free <span aria-hidden="true">→</span></Button>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 flex flex-col gap-10">
+        <div className="grid lg:grid-cols-2 gap-8 items-end">
+          <div className="flex flex-col gap-4">
+            <p className="uc-kicker">Free browser game · Play now</p>
+            <h2 className="uc-display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.25rem)" }}>The Blackjack Butterfly Effect</h2>
+            <p className="text-lg" style={{ color: "var(--color-text-2)" }}>
+              Play a shoe of blackjack by gut while two robots play their own copies of the exact same deck beside you.
+              One different choice and every card after it lands somewhere else. Who reaches the cut card ahead? Does By the Book hold up?
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {BBE_SKILLS.map((t) => <span key={t} className="uc-chip">{t}</span>)}
+            </div>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Button href={BBE_URL} variant="rust">Play it free <span aria-hidden="true">→</span></Button>
+            </div>
+            <p className="text-sm uc-muted">Just a game. No real money. No prizes.</p>
           </div>
-          <p className="text-sm uc-muted">Just a game. No real money. No prizes.</p>
+          <div className="uc-card flex flex-col gap-3">
+            <strong className="uc-ui text-lg">How I built and checked it</strong>
+            <ul className="flex flex-col gap-2 text-[15px]" style={{ color: "var(--color-text-2)" }}>
+              <li><strong className="uc-ui">Multi-AI build.</strong> Gemini wrote the first version, Iris (ChatGPT) reviewed the money math and drew Hal, and Claude repaired and tested it, all directed by me in <a href="#the-room" className="underline">The Room</a>.</li>
+              <li><strong className="uc-ui">27 automated tests.</strong> Including 200 full shoes across every table and 3 custom rule sets, with every hand reconciled against the bankroll.</li>
+              <li><strong className="uc-ui">Real-browser runs.</strong> Desktop and phone, zero console errors, zero outside network requests.</li>
+            </ul>
+          </div>
         </div>
-        <a href={BBE_URL} className="uc-card block" style={{ padding: 0, overflow: "hidden" }} aria-label="Play The Blackjack Butterfly Effect">
-          <img src="/media/blackjack-butterfly-effect.webp" alt="The Blackjack Butterfly Effect: your table shows a win with butterfly Hal waving, and the two robot tables below show their own bankrolls and hands from the same deck" loading="lazy" width="1360" height="1222"
-            style={{ display: "block", width: "100%", height: "auto" }} />
-        </a>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          {BBE_SHOTS.map((s) => (
+            <figure key={s.src} className={`uc-card ${s.wide ? "md:col-span-2" : ""}`} style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: s.wide ? "row" : "column", flexWrap: "wrap" }}>
+              <a href={BBE_URL} aria-label="Play The Blackjack Butterfly Effect" style={{ flex: s.wide ? "1 1 520px" : "none", background: "#04140d", display: "flex", justifyContent: "center", minWidth: 0 }}>
+                <img src={s.src} alt={s.alt} loading="lazy" width={s.w} height={s.h}
+                  style={{ display: "block", width: s.tall ? "auto" : "100%", maxWidth: "100%", maxHeight: s.tall ? 460 : "none", height: "auto" }} />
+              </a>
+              <figcaption className="flex flex-col gap-1" style={{ padding: "1rem 1.25rem", flex: s.wide ? "1 1 260px" : "none", justifyContent: "center" }}>
+                <span className="uc-kicker">{s.skill}</span>
+                <span className="text-[15px]" style={{ color: "var(--color-text-2)" }}>{s.text}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
