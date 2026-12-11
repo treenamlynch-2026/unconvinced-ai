@@ -199,6 +199,8 @@ function TheRoom() {
 // The Blackjack Butterfly Effect: free browser game, a self-contained page in public/games.
 // Showcase: screenshots, each captioned with the skill it shows.
 const BBE_URL = "/games/blackjack-butterfly-effect/";
+const BBE_VIDEO_ID = "LI9nwMT95nE";
+const BBE_VIDEO_TITLE = "What wins Blackjack No Bust, Gut, or Rulebook? Finally an app that answers that!";
 const BBE_SHOTS = [
   {
     src: "/media/bbe-side-by-side.webp", w: 1200, h: 1078, wide: true,
@@ -269,19 +271,44 @@ function BlackjackButterfly() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {BBE_SHOTS.map((s) => (
-            <figure key={s.src} className={`uc-card ${s.wide ? "md:col-span-2" : ""}`} style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: s.wide ? "row" : "column", flexWrap: "wrap" }}>
-              <a href={BBE_URL} aria-label="Play The Blackjack Butterfly Effect" style={{ flex: s.wide ? "1 1 520px" : "none", background: "#04140d", display: "flex", justifyContent: "center", minWidth: 0 }}>
-                <img src={s.src} alt={s.alt} loading="lazy" width={s.w} height={s.h}
-                  style={{ display: "block", width: s.tall ? "auto" : "100%", maxWidth: "100%", maxHeight: s.tall ? 460 : "none", height: "auto" }} />
-              </a>
-              <figcaption className="flex flex-col gap-1" style={{ padding: "1rem 1.25rem", flex: s.wide ? "1 1 260px" : "none", justifyContent: "center" }}>
-                <span className="uc-kicker">{s.skill}</span>
-                <span className="text-[15px]" style={{ color: "var(--color-text-2)" }}>{s.text}</span>
-              </figcaption>
-            </figure>
-          ))}
+        <figure className="uc-card flex flex-col gap-4 w-full max-w-4xl mx-auto" style={{ padding: "1rem" }}>
+          <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", background: "#000", borderRadius: 6, overflow: "hidden" }}>
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${BBE_VIDEO_ID}?rel=0`}
+              title={BBE_VIDEO_TITLE}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+            />
+          </div>
+          <figcaption className="flex flex-col gap-1 px-1">
+            <span className="uc-kicker">My work · Promo video</span>
+            <span className="text-[15px]" style={{ color: "var(--color-text-2)" }}>
+              I wrote, directed and produced the launch video with AI video tools, starring Hal.{" "}
+              <a href={`https://www.youtube.com/watch?v=${BBE_VIDEO_ID}`} target="_blank" rel="noopener noreferrer" className="underline">Watch on YouTube</a>
+            </span>
+          </figcaption>
+        </figure>
+
+        <div className="flex flex-col gap-3">
+          <p className="uc-kicker">Screenshots · what each one shows</p>
+          <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
+            {BBE_SHOTS.map((s) => (
+              <figure key={s.src} className="uc-card" style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+                <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${s.skill}`}
+                  style={{ background: "#04140d", display: "flex", justifyContent: "center", alignItems: "center", height: 150 }}>
+                  <img src={s.src} alt={s.alt} loading="lazy" width={s.w} height={s.h}
+                    style={{ display: "block", maxWidth: "100%", maxHeight: 150, width: "auto", height: "auto" }} />
+                </a>
+                <figcaption className="flex flex-col gap-1" style={{ padding: ".75rem .9rem" }}>
+                  <span className="uc-kicker" style={{ fontSize: ".7rem" }}>{s.skill}</span>
+                  <span className="text-[13px]" style={{ color: "var(--color-text-2)" }}>{s.text}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>
