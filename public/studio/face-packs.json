@@ -1,0 +1,32 @@
+[
+  {
+    "id": "grwm-hair-makeup-studio",
+    "title": "GRWM! Hair & Makeup Studio",
+    "imageCount": 50,
+    "price": 5,
+    "glowUp": true,
+    "preview": "/studio/grwm-cover.png",
+    "checkoutUrl": "https://shop.unconvinced.ai/products/grwm-hair-makeup-studio-50-printable-coloring-pages-pdf",
+    "format": "PDF"
+  },
+  {
+    "id": "diverse-faces",
+    "title": "Diverse Faces",
+    "imageCount": 20,
+    "price": 5,
+    "glowUp": true,
+    "preview": "/studio/face-ethnic-preview.webp",
+    "checkoutUrl": null,
+    "format": "Image pack"
+  },
+  {
+    "id": "veiled-fashion",
+    "title": "Veiled Fashion",
+    "imageCount": 50,
+    "price": 5,
+    "glowUp": true,
+    "preview": "/studio/face-veiled-preview.webp",
+    "checkoutUrl": null,
+    "format": "Image pack"
+  }
+]

@@ -13,7 +13,7 @@
   });
   video.addEventListener('play', () => update(true));
   video.addEventListener('pause', () => update(false));
-  video.addEventListener('ended', () => { video.load(); update(false); });
+  video.loop = true;
   // Make one autoplay attempt on page load; respect browser and reduced-motion settings.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && video.paused) {
     video.play().catch(() => update(false));
