@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Color free sample pages from Lemonmade printable coloring books. Try gradients, pencils and airbrushes, then download your artwork.">
+    <title>Lemonmade Coloring Corner</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="biscuit" role="img" aria-label="Biscuit"></span>
+        <span class="wordmark">Lemonmade <em>Coloring Corner</em></span>
+      </div>
+      <button id="library" data-icon="book-open">Book library</button>
+      <button id="open" data-icon="folder-open">My artwork</button>
+      <button
+        id="download"
+        data-icon="download"
+        title="Download PNG"
+        aria-label="Download PNG"
+      ></button>
+      <button id="save" class="primary" data-icon="save" title="Save in this browser on this device">
+        Save locally
+      </button>
+    </header>
+    <main>
+      <div class="toolbar">
+        <div class="pageName">
+          <small id="caption">Free sample</small>
+          <h1 id="title"></h1>
+        </div>
+        <button
+          id="undo"
+          data-icon="undo-2"
+          title="Undo"
+          aria-label="Undo"
+        ></button>
+        <button
+          id="redo"
+          data-icon="redo-2"
+          title="Redo"
+          aria-label="Redo"
+        ></button>
+        <span class="divider"></span>
+        <button id="clear" data-icon="rotate-ccw">Reset</button>
+        <button id="focusMode" data-icon="fullscreen" aria-label="Full screen" title="Full screen"></button>
+      </div>
+      <section id="desk" aria-label="Coloring area">
+        <div id="tools"></div>
+        <div id="window">
+          <div id="paper">
+            <canvas id="paint"></canvas><canvas id="ink"></canvas>
+          </div>
+          <span id="brushTip" aria-hidden="true" hidden></span>
+        </div>
+        <div id="zoom">
+          <button data-icon="minus" id="minus" aria-label="Zoom out"></button>
+          <output id="scale">100%</output>
+          <button data-icon="plus" id="plus" aria-label="Zoom in"></button>
+          <button
+            data-icon="maximize"
+            id="fit"
+            title="Fit to screen"
+            aria-label="Fit to screen"
+          ></button>
+        </div>
+      </section>
+      <aside>
+        <div class="row">
+          <h2>Palette</h2>
+          <button id="sample" data-icon="pipette" aria-label="Eyedropper" title="Pick a color from the page" aria-pressed="false"></button>
+          <label id="picker" title="Custom color"
+            ><input type="color" id="custom" aria-label="Custom color"
+          /></label>
+        </div>
+        <div id="swatches"></div>
+        <section id="recent" hidden><small>Recent colors</small><div id="recentColors"></div></section>
+        <div id="selected">
+          <b></b><span id="colorName"></span><span id="hex"></span>
+        </div>
+        <div id="brush">
+          <section id="gradientPanel" hidden aria-label="Gradient settings">
+            <div id="gradientModes">
+              <button id="linear" aria-pressed="true">Linear</button>
+              <button id="radial" aria-pressed="false">Radial</button>
+            </div>
+            <div id="gradientPreview"></div>
+            <div class="row">
+              <button id="startColor" aria-pressed="true"><i></i>Start</button>
+              <button id="swapColors" data-icon="arrow-left-right" aria-label="Swap colors" title="Swap colors"></button>
+              <button id="endColor" aria-pressed="false"><i></i>End</button>
+            </div>
+            <div id="presets"></div>
+          </section>
+          <label id="lockRow" hidden><input type="checkbox" id="lock"> Stay inside the lines</label>
+          <label
+            >Brush size <output id="diameter"></output
+            ><input type="range" id="size" min="2" max="150" value="34"
+          /></label>
+          <label
+            ><span id="power">Opacity</span> <output id="amount"></output
+            ><input type="range" id="alpha" min="1" max="100" value="100"
+          /></label>
+        </div>
+        <div class="tip"><span class="biscuit" aria-hidden="true"></span><div id="hint"></div></div>
+        <div id="draftStatus" role="status"></div>
+        <section class="offer" id="offer" hidden>
+          <img id="cover" alt="" />
+          <div>
+            <small>Printable PDF</small>
+            <h3 id="bookTitle"></h3>
+          </div>
+          <a id="buy" target="_blank" rel="noopener noreferrer"></a>
+        </section>
+        <section id="shelf" aria-label="More printable coloring books" hidden>
+          <div class="row">
+            <h3>More to color</h3>
+            <button id="prevBook" aria-label="Previous book" data-icon="chevron-up"></button>
+            <button id="motion"></button>
+            <button id="nextBook" aria-label="Next book" data-icon="chevron-down"></button>
+          </div>
+          <div id="shelfWindow"><div id="belt"></div></div>
+        </section>
+        <a
+          id="shop"
+          href="https://shop.unconvinced.ai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Browse all books ↗</a
+        >
+      </aside>
+    </main>
+    <dialog id="resetDialog" aria-labelledby="resetTitle">
+      <form method="dialog">
+        <h2 id="resetTitle">Clear your coloring?</h2>
+        <p>This clears the current page and updates its local draft. You can undo it while the page is open.</p>
+        <div class="row">
+          <button value="cancel" autofocus>Keep coloring</button>
+          <button value="clear" class="primary">Clear page</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dialog">
+      <form id="form">
+        <div class="row">
+          <h2 id="heading"></h2>
+          <button
+            type="button"
+            id="close"
+            aria-label="Close"
+            data-icon="x"
+          ></button>
+        </div>
+        <p id="notice" role="status"></p>
+        <div id="cards"></div>
+      </form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  <div id="downloadOffer" hidden>
+      <div>Love this page?<a id="fullBook" target="_blank" rel="noopener noreferrer"></a></div>
+      <button id="dismiss" aria-label="Dismiss book offer" data-icon="x"></button>
+    </div>
+  </body>
+</html>
