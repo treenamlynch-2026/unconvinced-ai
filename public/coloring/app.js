@@ -206,8 +206,11 @@ async function library() {
   const response=await fetch("./books.json",{cache:"no-cache"});
   if(!response.ok) throw Error("Could not load the book library.");
   const result=await response.json();
-  updateShelf(result.pages);
-  return result.pages;
+  // New publications append to the catalog. Keep practice sheets last.
+  const newest = result.pages.filter(book => book.url).reverse();
+  const pages = newest.concat(result.pages.filter(book => !book.url));
+  updateShelf(pages);
+  return pages;
 }
 const shelf = $("shelf"), belt = $("belt");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -270,9 +273,7 @@ function updateShelf(pages) {
     $("buy").href = current.url;
     $("buy").textContent = "Buy full book · $" + Number(current.price).toFixed(2) + " ↗";
   }
-  const index = pages.findIndex(book => book.id === page.id);
-  const books = [...pages.slice(index + 1), ...pages.slice(0, Math.max(0, index))]
-    .filter(book => book.url);
+  const books = pages.filter(book => book.url && book.id !== page.id);
   shelf.hidden = !books.length;
   belt.getAnimations().forEach(a => a.cancel());
   belt.replaceChildren();
