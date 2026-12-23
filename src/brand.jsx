@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, usePath } from "./router.jsx";
+import { SEO, canonical } from "./seo.js";
+import { listDocs, getDoc } from "./content.js";
 
 export const EMAIL = "inquiry@unconvinced.ai";
 export const HAL_URL = "https://www.youtube.com/@HalBuildsAI";
@@ -93,8 +95,20 @@ const NAV = [
 export function Layout({ title, children }) {
   const path = usePath();
   useEffect(() => {
-    document.title = title ? `${title} | Unconvinced.` : "Unconvinced. | It passed every test it wrote for itself.";
-  }, [title]);
+    const [, section, slug] = path.split("/");
+    const doc = slug ? getDoc(section, slug) : null;
+    const record = SEO[path] || (doc ? [doc.title + " | Unconvinced.ai", doc.summary, "/images/unconvinced-logo-tagline.png"] : null);
+    document.title = record?.[0] || (title ? `${title} | Unconvinced.` : SEO["/"][0]);
+    if (record) {
+      document.querySelector('meta[name="description"]')?.setAttribute("content", record[1]);
+      document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical(path));
+      for (const [key, value] of [["title", record[0]], ["description", record[1]], ["url", canonical(path)], ["image", "https://unconvinced.ai" + record[2]]]) {
+        document.querySelector('meta[property="og:' + key + '"]')?.setAttribute("content", value);
+        document.querySelector('meta[name="twitter:' + key + '"]')?.setAttribute("content", value);
+      }
+      document.querySelector('meta[name="robots"]')?.setAttribute("content", (["/cases", "/lab"].includes(path) && !listDocs(section).length) ? "noindex, follow" : "index, follow, max-image-preview:large");
+    }
+  }, [title, path]);
 
   const NavLink = ({ to, label }) =>
     to.includes("#") ? <a href={to}>{label}</a> : <Link to={to} aria-current={path === to ? "page" : undefined}>{label}</Link>;

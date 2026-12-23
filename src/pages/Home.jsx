@@ -355,6 +355,17 @@ export default function Home() {
       {/* 3. Apps */}
       <AppShowcase />
 
+      <section className="uc-iron-2" style={{borderTop:"1px solid var(--color-line)"}}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <h2 className="uc-display text-3xl mb-5">Create with Lemon, Biscuit &amp; Hal</h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <a className="uc-card" href="/studio/"><h3 className="uc-display text-2xl">Free Glam Studio</h3><p className="uc-muted">Design nail art and makeup, save your looks and load face packs.</p><span className="uc-link">Open the studio</span></a>
+            <a className="uc-card" href="/coloring/"><h3 className="uc-display text-2xl">Free Coloring Corner</h3><p className="uc-muted">Try coloring sample pages in your browser and download your artwork.</p><span className="uc-link">Start coloring</span></a>
+            <a className="uc-card" href="https://shop.unconvinced.ai/collections/coloring-books"><h3 className="uc-display text-2xl">Printable Coloring Books</h3><p className="uc-muted">Shop downloadable coloring books and face packs to print or color digitally.</p><span className="uc-link">Shop coloring books</span></a>
+          </div>
+        </div>
+      </section>
+
       {/* 3b. The Room */}
       <TheRoom />
 
