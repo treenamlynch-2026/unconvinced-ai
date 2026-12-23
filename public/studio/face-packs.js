@@ -5,16 +5,80 @@
  $('pack-prev').onclick=()=>show(active-1);
  $('pack-next').onclick=()=>show(active+1);
  function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
- fetch('/studio/face-packs.json?v=1').then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json()}).then(items=>{
-  for(const item of items.filter(p=>p.glowUp)){
+ const SHOP='https://shop.unconvinced.ai';
+ let catalogBusy=false,previousSignature='';
+ async function collection(slug){
+  const products=[],seen=new Set();
+  for(let page=1;page<=100;page++){
+   const path='/collections/'+slug+(page===1?'':'/'+page)+'.json';
+   const response=await fetch(SHOP+path,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
+   if(response.status===404&&page===1)return null;
+   if(!response.ok)throw new Error('Store catalog unavailable');
+   const data=await response.json();if(!Array.isArray(data.products))throw new Error('Invalid collection response');
+   if(!data.products.length)return products;
+   let added=0;
+   for(const product of data.products){if(product.id&&!seen.has(product.id)){seen.add(product.id);products.push(product);added++}}
+   if(!added)return products;
+  }
+  return products;
+ }
+ function safeProductUrl(product){
+  const url=new URL(product.url,SHOP);
+  if(url.origin!==SHOP||!url.pathname.startsWith('/products/'))throw new Error('Invalid product URL');
+  return url;
+ }
+ function toCard(product){
+  const url=safeProductUrl(product);
+  const title=String(product.title||'Digital coloring book').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'");
+  const count=title.match(/\b(\d+)\s+(?:(?:printable|digital|line[- ]art|coloring|colouring|face|art)\s+)*(?:pages|images|faces|designs)\b/i);
+  const variant=Array.isArray(product.variants)&&product.variants.length===1?product.variants[0]:null;
+  const price=variant?.price?.cents!=null?variant.price.cents/100:Number(product.price);
+  const currency=variant?.price?.currency_iso||'USD';
+  const image=new URL(product.image,SHOP);
+  return {id:product.id,title,imageCount:count?Number(count[1]):null,price,currency,preview:image.protocol==='https:'?image.href:null,checkoutUrl:variant?.id?SHOP+'/cart/checkout?'+new URLSearchParams({products:variant.id+':1',currency}):url.href,format:/\bPDF\b/i.test(title)?'PDF':'Digital download',createdAt:Date.parse(String(product.created_at||'').replace(' UTC','Z').replace(' ','T'))||0,glowUp:true};
+ }
+ function liveCards(products){return products.filter(p=>p.available===true).flatMap(p=>{try{return [toCard(p)]}catch(e){console.warn('Skipped malformed store item',e);return []}}).sort((a,b)=>b.createdAt-a.createdAt)}
+ async function loadCatalog(){
+  let live=await collection('glow-up');
+  if(live!==null)return liveCards(live);
+  // Before the Glow-Up collection exists, live prices/availability come from the existing coloring-books collection.
+  // Only the already selected GRWM product is sellable; show explicitly marked pending previews without checkout.
+  const [general,localResponse]=await Promise.all([collection('coloring-books'),fetch('/studio/face-packs.json?v=1',{cache:'no-store'})]);
+  if(!general||!localResponse.ok)throw new Error('Fallback catalog unavailable');
+  const local=(await localResponse.json()).filter(p=>p.glowUp);
+  const approved=new Map(local.filter(p=>p.checkoutUrl).map(p=>[new URL(p.checkoutUrl).pathname,p]));
+  const matching=general.filter(p=>{try{return approved.has(safeProductUrl(p).pathname)}catch{return false}});
+  return [...liveCards(matching),...local.filter(p=>!p.checkoutUrl)];
+ }
+ function render(items){
+  const signature=JSON.stringify(items);if(signature===previousSignature)return;
+  previousSignature=signature;
+  const current=cards[active]?.dataset.packCard;
+  $('pack-cards').replaceChildren();cards=[];
+  for(const item of items){
    const card=element('article','pack-card');card.dataset.packCard=item.id;
-   const img=element('img');img.src=item.preview;img.alt=item.title+' preview';img.loading='lazy';
-   const info=element('div');info.append(element('h3',null,item.title),element('p',null,item.imageCount+' designs ? $'+Number(item.price).toFixed(2)+' ? '+item.format));
+   const img=element('img');if(item.preview)img.src=item.preview;img.alt=item.title+' preview';img.loading='lazy';
+   const info=element('div');const price=Number.isFinite(item.price)?new Intl.NumberFormat('en-US',{style:'currency',currency:item.currency||'USD'}).format(item.price):null;
+   const details=[item.imageCount?item.imageCount+' designs':null,price,item.format].filter(Boolean).join(' | ');
+   info.append(element('h3',null,item.title),element('p',null,details));
    if(item.checkoutUrl){const buy=element('a','pack-buy','Buy pack');buy.href=item.checkoutUrl;buy.target='_blank';buy.rel='noopener';info.append(buy)}
    else info.append(element('span','pack-coming','Coming soon'));
    card.append(img,info);$('pack-cards').append(card);cards.push(card);
-  }show(0);$('pack-prev').disabled=$('pack-next').disabled=cards.length<2;
- }).catch(()=>{$('pack-cards').textContent='Packs are temporarily unavailable.'});
+  }
+  if(!cards.length){$('pack-cards').textContent='New Glow-Up packs are coming soon.';$('pack-position').textContent=''}
+  else show(Math.max(0,cards.findIndex(c=>c.dataset.packCard===current)));
+  $('pack-prev').disabled=$('pack-next').disabled=cards.length<2;
+ }
+ async function refreshCatalog(){
+  if(catalogBusy)return;catalogBusy=true;
+  try{render(await loadCatalog())}
+  catch(e){console.warn('Glow-Up catalog:',e);if(!cards.length)$('pack-cards').textContent='Store temporarily unavailable. Please try again shortly.'}
+  finally{catalogBusy=false}
+ }
+ refreshCatalog();
+ window.addEventListener('focus',refreshCatalog);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCatalog()});
+ setInterval(()=>{if(!document.hidden)refreshCatalog()},300000);
  const input=$('pack-file'), status=$('pack-status'), triggers=[...document.querySelectorAll('[data-load-pack]')];
  function report(s){status.textContent=s;const target=$('studio-pack-status');if(target)target.textContent=s;}
  triggers.forEach(b=>b.onclick=()=>input.click());
