@@ -47,6 +47,7 @@ function setHead(html, route, record, noindex = false) {
     if (imageUrl) data.image=imageUrl;
     tags.push('<script type="application/ld+json">'+JSON.stringify(data).replaceAll("<","\\u003c")+'</script>');
   }
+  if (!route.endsWith("/privacy")) tags.push('<script src="/analytics.js" defer></script>');
   h=h.replace(/<\/head>/i,"\n"+tags.join("\n")+"\n</head>");
   return html.replace(head,()=>h);
 }
