@@ -203,7 +203,7 @@ function toast(message) {
   timer = setTimeout(() => ($("toast").hidden = true), 4000);
 }
 async function library() {
-  const response=await fetch("./books.json",{cache:"no-cache"});
+  const response=await fetch("./books.json?schema=2",{cache:"no-cache"});
   if(!response.ok) throw Error("Could not load the book library.");
   const result=await response.json();
   // New publications append to the catalog. Keep practice sheets last.
