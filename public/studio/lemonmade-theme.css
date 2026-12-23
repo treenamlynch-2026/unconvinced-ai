@@ -1,0 +1,43 @@
+@font-face{font-family:"DM Sans";src:url("/coloring/dm-sans.woff2") format("woff2");font-display:swap}
+:root{--page-background:#E1E3CF;--header:#38472E;--workspace-sage:#A2AD8A;--panel-cream:#F6F5E9;--primary-button:#485A32;--button-hover:#344324;--lemon-accent:#FFE18A;--text:#343C28;--secondary-text:#515C40;--borders:#CED1B9;--soft-highlight:#E4E8D4}
+body{background:var(--page-background);color:var(--text);font:15px "DM Sans",Arial,sans-serif}
+#app header{background:var(--header);color:var(--panel-cream);border-color:var(--header);border-radius:0 0 12px 12px}
+#app header .fold{color:var(--text)}
+#app header strong span{color:var(--lemon-accent)}
+#app h1,#app h2,#app h3{font-family:Georgia,serif}
+#app p,#vanity p{color:var(--secondary-text)}
+#app button,#app select,#app label{font-family:"DM Sans",Arial,sans-serif;border-color:var(--borders);border-radius:10px;background-color:var(--panel-cream);color:var(--text)}
+#app button:hover:not(:disabled),#app label:hover{border-color:var(--primary-button);box-shadow:0 0 0 1px var(--primary-button)}
+#app .on,#app .hands button.on,#app .zoomBar .on,#app .all,#vanity .rose,#vanity #drawers .on,body.make #faceMode,body:not(.make) #nailMode{background:var(--primary-button);color:white;border-color:var(--primary-button)}
+#app .all:hover,#vanity .rose:hover,#app .on:hover{background:var(--button-hover);color:white}
+#app button:focus-visible,#app input:focus-visible,#app select:focus-visible,.uc-studio-links a:focus-visible{outline:3px solid var(--lemon-accent);outline-offset:3px}
+#app input{accent-color:var(--primary-button)}
+#app aside{background:var(--panel-cream);border:1px solid var(--borders);border-radius:12px;padding:14px}
+#app .tabs,#modes{background:var(--soft-highlight);border-radius:12px}
+#app .tabs button:not(.on),#modes button:not(.on){background:transparent}
+#app .scene,#mirrorBox{border:1px solid var(--borders);border-radius:12px}
+#app .work{background:radial-gradient(ellipse,var(--panel-cream),var(--workspace-sage));border-radius:12px}
+#app .work b{background:var(--panel-cream);border-radius:8px}
+#app aside nav,#vanity hr{border-color:var(--borders)}
+#app .swatches button{border-radius:50%}
+#app .pieces{background:var(--workspace-sage);border-color:var(--soft-highlight);border-radius:12px}
+#app .pieces button{background:linear-gradient(var(--panel-cream),white)}
+#app .pieces button[aria-pressed=true],#app .bottles button[aria-pressed=true],#vanity .swatches .chosen{outline-color:var(--primary-button)}
+#app .pieces button[aria-pressed=true],#app .bottles button[aria-pressed=true]{background:var(--lemon-accent)}
+#app .bottles button{background:transparent;border-color:transparent}
+#app .bottles button:hover{background:var(--soft-highlight)}
+#app .bottles span{background:var(--panel-cream);color:var(--text)}
+#vanity #drawers button{background:var(--panel-cream);box-shadow:0 3px 0 var(--borders);border-radius:10px}
+#vanity #drawers .on{box-shadow:0 3px 0 var(--workspace-sage)}
+#app .flip{color:var(--primary-button)}
+.uc-studio-links{background:var(--header);color:var(--panel-cream);padding:10px max(3%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;font:600 13px "DM Sans",Arial,sans-serif}
+.uc-studio-links a{color:var(--panel-cream);text-decoration:none;white-space:nowrap}
+.uc-studio-links a:hover{text-decoration:underline}
+.uc-studio-links .shop-cta{background:var(--lemon-accent);color:var(--text);padding:9px 14px;border-radius:8px;font-weight:700}
+.uc-studio-footer{margin:24px auto 0;max-width:1120px;padding:20px 16px;color:var(--text);text-align:center;border-top:1px solid var(--borders)}
+.uc-studio-footer img{width:64px;height:64px;object-fit:contain;vertical-align:middle;margin-right:8px}
+.uc-studio-footer h2{font:24px Georgia,serif;margin:0 0 8px}
+.uc-studio-footer .uc-studio-links{border-radius:12px;padding:12px}
+@media(max-width:730px){#app aside{padding:12px 8px;margin-top:12px}.uc-studio-links{gap:8px 12px;font-size:12px;padding:8px}.uc-studio-links .shop-cta{padding:7px 10px}}
+
+body.make #modes #faceMode,body:not(.make) #modes #nailMode{background:var(--primary-button);color:white} #app .swatches button:hover{box-shadow:none;outline:2px solid var(--primary-button)}

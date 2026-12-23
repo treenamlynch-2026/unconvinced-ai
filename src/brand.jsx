@@ -123,6 +123,13 @@ export function Layout({ title, children }) {
           <div className="w-full h-px my-3" style={{ background: "var(--color-line)" }} />
           <img src="/images/unconvinced-logo-mark.png" alt="Unconvinced." width="415" height="184" loading="lazy" className="h-20 sm:h-24 w-auto" />
           <p className="uc-slab uc-muted">It passed every test it wrote for itself.</p>
+<div className="flex flex-wrap items-center justify-center gap-4" aria-label="Explore our creative studios">
+  <a href="/studio/">Free Glam Studio</a>
+  <a href="/coloring/">Free Coloring Corner</a>
+  <a href="https://shop.unconvinced.ai/collections/coloring-books">Shop coloring books</a>
+  <a href="https://www.youtube.com/@LemonmadeLooks" target="_blank" rel="noopener">Lemonmade Looks</a>
+  <a href={HAL_URL} target="_blank" rel="noopener">HalBuilds</a>
+</div>
         </div>
       </footer>
       <Hal />
