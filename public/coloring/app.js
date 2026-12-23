@@ -259,6 +259,30 @@ function visibleBooks() {
   Array.from(belt.children).forEach((link, i) => link.inert = i >= count);
 }
 new ResizeObserver(visibleBooks).observe($("shelfWindow"));
+function addNewBadge(card,book) {
+  const start = Date.parse(book.publishedAt);
+  const end = start + 14 * 86400000;
+  const now = Date.now();
+  if (!(start <= now && now < end)) return;
+  const badge = document.createElement("b");
+  badge.className = "newBadge";
+  badge.textContent = "NEW";
+  badge.dataset.until = end;
+  const label = card.getAttribute("aria-label");
+  if (label) card.setAttribute("aria-label", label + " (new)");
+  card.append(badge);
+}
+function expireBadges() {
+  for (const badge of document.querySelectorAll(".newBadge")) {
+    if (Date.now() < Number(badge.dataset.until)) continue;
+    const card = badge.parentElement;
+    const label = card.getAttribute("aria-label");
+    if (label) card.setAttribute("aria-label", label.replace(/ \(new\)$/, ""));
+    badge.remove();
+  }
+}
+setInterval(expireBadges, 60000);
+document.addEventListener("visibilitychange", expireBadges);
 function updateShelf(pages) {
   catalog = pages;
   if (!page) return;
@@ -293,6 +317,7 @@ function updateShelf(pages) {
     const price = document.createElement("strong");
     price.textContent = "Color page 1 free →";
     link.append(cover, title, price);
+    addNewBadge(link,book);
     belt.append(link);
   }
   for (const id of ["prevBook", "motion", "nextBook"]) $(id).hidden = books.length < 2;
@@ -350,7 +375,7 @@ async function select(item) {
   updateShelf(catalog);
   dialog.close();
 }
-function showCards(pages) {
+function showCards(pages,saved) {
   $("cards").replaceChildren();
   for(const item of pages) {
     const card=document.createElement("button");
@@ -360,6 +385,7 @@ function showCards(pages) {
     img.src=item.cover;
     img.onerror=()=>{img.onerror=null; img.src="./art/"+item.id+".png";};
     card.append(img,item.title);
+    if(!saved) addNewBadge(card,item);
     card.onclick=()=>run(()=>select(item));
     $("cards").append(card);
   }
@@ -397,7 +423,7 @@ function showDialog(saved) {
   run(async()=>{
     const items=saved ? (await Promise.all(catalog.map(async item=>(await readDraft(item.id)) && item))).filter(Boolean) : catalog;
     if(saved && !items.length) $("notice").textContent="Your coloring will appear here automatically in this browser.";
-    showCards(items);
+    showCards(items,saved);
   });
 }
 $("library").onclick=()=>showDialog(false);
